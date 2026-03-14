@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Vivaan Farms – Pure A2 Ghee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:root{
+  --g1:#1B6B3A;--g2:#0E4424;--g3:#27894D;--g4:#D4EEE0;
+  --gold:#C8922A;--gold2:#E8B84B;--gold3:#FBF0D9;--gold4:#7A5520;
+  --cream:#FAF7F0;--cream2:#F3EDE0;--border:#E6DCC8;--border2:#D5C9B0;
+  --dark:#18120A;--dark2:#2E2416;--muted:#7B6A50;--muted2:#A89880;
+  --white:#FFFFFF;--card:#FFFDF8;
+  --red:#D63B3B;--orange:#E8691A;
+  --nav-h:68px;--sb-h:44px;
+}
+html,body{
+  height:100%;font-family:'Outfit',sans-serif;
+  background:radial-gradient(ellipse at 20% 10%,#1E4A2A 0%,#0C2818 50%,#060F0A 100%);
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+
+/* ══════ PHONE ══════ */
+.phone{
+  width:393px;height:852px;background:var(--cream);
+  border-radius:50px;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.07),0 40px 100px rgba(0,0,0,0.55),0 100px 200px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.12);
+  display:flex;flex-direction:column;
+}
+
+/* STATUS BAR */
+.sb{height:var(--sb-h);background:var(--g2);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
+.sb-t{font-size:14px;font-weight:700;color:var(--white);letter-spacing:0.2px}
+.sb-r{display:flex;align-items:center;gap:5px}
+
+/* PAGES */
+.pg{position:absolute;top:var(--sb-h);left:0;right:0;bottom:var(--nav-h);display:none;flex-direction:column;background:var(--cream);overflow:hidden;transition:opacity 0.2s}
+.pg.on{display:flex}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.scr::-webkit-scrollbar{display:none}
+
+/* BOTTOM NAV */
+.bnav{
+  position:absolute;bottom:0;left:0;right:0;height:var(--nav-h);
+  background:var(--white);border-top:1px solid var(--border);
+  display:flex;align-items:flex-start;padding-top:8px;
+  z-index:400;border-radius:0 0 50px 50px;
+  box-shadow:0 -6px 24px rgba(0,0,0,0.07);
+}
+.nt{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:2px 0;transition:transform 0.18s cubic-bezier(0.34,1.56,0.64,1)}
+.nt:active{transform:scale(0.84)}
+.ni{width:42px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background 0.2s;position:relative}
+.nt.on .ni{background:var(--g4)}
+.nt svg{stroke:var(--muted2);transition:stroke 0.2s}
+.nt.on svg{stroke:var(--g1)}
+.nt span{font-size:10px;font-weight:700;color:var(--muted2);transition:color 0.2s;letter-spacing:0.2px}
+.nt.on span{color:var(--g1)}
+.nbadge{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;background:var(--gold2);color:var(--dark);border-radius:8px;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px;border:2px solid var(--white);animation:popIn 0.3s cubic-bezier(0.34,1.8,0.64,1)}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ══════ TOPBAR ══════ */
+.tbar{height:58px;background:var(--g2);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0;position:relative;overflow:hidden}
+.tbar::after{content:'';position:absolute;top:-25px;right:50px;width:90px;height:90px;border-radius:50%;background:rgba(200,146,42,0.1);pointer-events:none}
+.tlogo{display:flex;align-items:center;gap:10px}
+.tmark{width:36px;height:36px;background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 12px rgba(200,146,42,0.4);flex-shrink:0}
+.tname{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--white);letter-spacing:2px}
+.tsubt{font-size:9px;color:rgba(255,255,255,0.45);font-weight:500;letter-spacing:1px;margin-top:-2px}
+.tright{display:flex;gap:8px}
+.tibtn{width:38px;height:38px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;position:relative}
+.tibtn:active{background:rgba(255,255,255,0.2);transform:scale(0.92)}
+.tbdg{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;background:var(--gold2);color:var(--dark);border-radius:9px;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px;border:2px solid var(--g2)}
+
+/* ══════ HOME ══════ */
+.hero{background:linear-gradient(158deg,var(--g2) 0%,var(--g1) 52%,#2B9052 100%);padding:26px 20px 34px;flex-shrink:0;position:relative;overflow:hidden}
+.hero-orb1{position:absolute;top:-50px;right:-30px;width:200px;height:200px;border-radius:50%;background:rgba(200,146,42,0.1);pointer-events:none}
+.hero-orb2{position:absolute;bottom:-60px;left:-20px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none}
+.h-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(200,146,42,0.2);border:1px solid rgba(200,146,42,0.4);color:#ECC97A;padding:6px 14px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:1.2px;margin-bottom:15px}
+.h-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;color:var(--white);line-height:1.08;margin-bottom:11px}
+.h-title em{font-style:italic;color:#ECC97A}
+.h-sub{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.65;margin-bottom:22px;font-weight:300}
+.h-cta{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--dark);padding:13px 22px;border-radius:100px;font-size:13px;font-weight:800;border:none;cursor:pointer;box-shadow:0 6px 22px rgba(200,146,42,0.5);transition:all 0.2s;letter-spacing:0.3px}
+.h-cta:active{transform:scale(0.95)}
+
+/* URGENCY BAR */
+.urg{background:linear-gradient(90deg,#8B1A1A,var(--red),#8B1A1A);background-size:200%;animation:shimmer 3s linear infinite;padding:9px 18px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:700;color:var(--white);letter-spacing:0.5px;flex-shrink:0}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+.urg-dot{width:7px;height:7px;border-radius:50%;background:var(--gold2);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* PROMO */
+.promo{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200%;animation:shimmer 4s linear infinite;padding:9px 16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:800;color:var(--dark);letter-spacing:0.5px;flex-shrink:0}
+
+/* SOCIAL PROOF */
+.social-proof{margin:14px 16px 0;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.sp-avatars{display:flex}
+.spa{width:26px;height:26px;border-radius:50%;border:2px solid var(--white);margin-right:-8px;font-size:13px;background:linear-gradient(135deg,var(--gold3),var(--cream2));display:flex;align-items:center;justify-content:center}
+.sp-txt{font-size:12px;color:var(--dark);font-weight:500;line-height:1.4}
+.sp-txt strong{color:var(--g1)}
+
+/* CATS */
+.cats-row{padding:16px 16px 0;display:flex;align-items:center;justify-content:space-between}
+.cats-lbl{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1.2px}
+.cats-scr{display:flex;gap:8px;padding:10px 16px 14px;overflow-x:auto;scrollbar-width:none}
+.cats-scr::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:700;border:1.5px solid var(--border);background:var(--white);color:var(--muted);cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.chip:active{transform:scale(0.94)}
+.chip.on{background:var(--g1);color:var(--white);border-color:var(--g1);box-shadow:0 4px 14px rgba(27,107,58,0.35)}
+
+/* SEC HD */
+.sechd{padding:4px 16px 12px;display:flex;align-items:flex-end;justify-content:space-between}
+.sechd h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--dark);line-height:1.15}
+.sechd p{font-size:11px;color:var(--muted);margin-top:2px}
+.see-all{font-size:12px;font-weight:700;color:var(--g1);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:3px}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 12px 20px}
+.pc{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:all 0.3s cubic-bezier(0.34,1.3,0.64,1);position:relative}
+.pc:active{transform:scale(0.96);box-shadow:0 12px 30px rgba(27,107,58,0.15)}
+/* STOCK URGENCY on card */
+.pc-stock{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.5));padding:18px 10px 4px;display:flex;align-items:center;gap:4px;z-index:2}
+.pc-stock-dot{width:5px;height:5px;border-radius:50%;background:#FF6B6B;animation:blink 1s infinite;flex-shrink:0}
+.pc-stock-txt{font-size:9px;font-weight:700;color:var(--white);letter-spacing:0.3px}
+.pimg{height:150px;background:linear-gradient(140deg,#F9F3E8,#EEE5D2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pimg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 65% 30%,rgba(200,146,42,0.1) 0%,transparent 65%)}
+.pimg img{width:70%;height:70%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.14));transition:transform 0.3s cubic-bezier(0.34,1.3,0.64,1)}
+.pc:active .pimg img{transform:scale(1.08)}
+.pbdgs{position:absolute;top:8px;left:8px;z-index:3;display:flex;flex-direction:column;gap:3px}
+.pbd{padding:3px 7px;border-radius:6px;font-size:9px;font-weight:800;letter-spacing:0.3px}
+.pbd-g{background:var(--g1);color:var(--white)}
+.pbd-r{background:var(--red);color:var(--white)}
+.pbd-d{background:var(--dark);color:#ECC97A}
+.pbd-o{background:var(--gold2);color:var(--dark)}
+.pc-wish{position:absolute;top:8px;right:8px;z-index:3;width:30px;height:30px;background:rgba(255,255,255,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.1);transition:all 0.2s}
+.pc-wish:active{transform:scale(0.82)}
+.pinfo{padding:11px 12px 12px}
+.pname{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--dark);line-height:1.25;margin-bottom:2px}
+.pvol{font-size:10px;color:var(--muted);margin-bottom:6px}
+.pstars{display:flex;align-items:center;gap:4px;margin-bottom:7px}
+.pst{display:flex;gap:1px}
+.pst span{font-size:9px;color:var(--gold)}
+.pstars>span:last-child{font-size:10px;color:var(--muted)}
+.ppr{display:flex;align-items:baseline;gap:5px;margin-bottom:9px}
+.pnow{font-size:16px;font-weight:800;color:var(--dark)}
+.pwas{font-size:10px;color:var(--muted2);text-decoration:line-through}
+.padd{
+  width:100%;padding:9px;background:var(--g1);color:var(--white);
+  border:none;border-radius:9px;font-size:11px;font-weight:800;letter-spacing:0.6px;
+  cursor:pointer;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.padd:active{transform:scale(0.96)}
+.padd.done{background:linear-gradient(135deg,var(--g3),var(--g1));animation:addPop 0.4s cubic-bezier(0.34,1.6,0.64,1)}
+@keyframes addPop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* WHY */
+.why{margin:4px 12px 18px;background:linear-gradient(138deg,var(--g2) 0%,var(--g1) 100%);border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.why-bg{position:absolute;top:-25px;right:-25px;width:120px;height:120px;border-radius:50%;background:rgba(200,146,42,0.12)}
+.why-l{font-size:9px;color:rgba(255,255,255,0.45);letter-spacing:1.5px;font-weight:700;margin-bottom:6px}
+.why-t{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--white);line-height:1.25;margin-bottom:14px}
+.why-t em{font-style:italic;color:#ECC97A}
+.why-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wi{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:10px;text-align:center}
+.wi-i{font-size:17px;margin-bottom:4px}
+.wi-t{font-size:9px;color:rgba(255,255,255,0.78);font-weight:700;line-height:1.3}
+
+/* RECENTLY VIEWED / TESTIMONIALS */
+.testimonials{margin:0 12px 20px}
+.test-ttl{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--dark);margin-bottom:12px;padding:0 2px}
+.test-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:9px}
+.tc-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tc-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--cream2));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tc-nm{font-size:13px;font-weight:700;color:var(--dark)}
+.tc-loc{font-size:10px;color:var(--muted)}
+.tc-stars{display:flex;gap:1px;margin-left:auto}
+.tc-stars span{font-size:11px;color:var(--gold)}
+.tc-txt{font-size:12px;color:var(--muted);line-height:1.6;font-style:italic}
+.tc-prod{font-size:10px;color:var(--g1);font-weight:700;margin-top:6px}
+
+/* ══════ DETAIL ══════ */
+.dbar{height:56px;background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid var(--border);flex-shrink:0}
+.ibtn{width:38px;height:38px;background:var(--cream);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s}
+.ibtn:active{transform:scale(0.88);background:var(--cream2)}
+.dbar-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--dark)}
+.dbar-r{display:flex;gap:9px}
+
+/* LIVE VIEWER COUNT */
+.live-viewers{
+  background:rgba(214,59,59,0.08);border:1px solid rgba(214,59,59,0.2);
+  border-radius:100px;padding:5px 12px;margin:10px 20px 0;
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:700;color:var(--red);
+}
+.lv-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+
+.gall{background:linear-gradient(155deg,#F7EED8 0%,#EDE3CA 100%);padding:18px 18px 15px;flex-shrink:0;position:relative;overflow:hidden}
+.gall-bg{position:absolute;top:-25px;right:-25px;width:120px;height:120px;border-radius:50%;background:rgba(200,146,42,0.12)}
+.gmain{background:var(--white);border-radius:18px;height:215px;display:flex;align-items:center;justify-content:center;margin-bottom:11px;box-shadow:0 8px 28px rgba(0,0,0,0.07);position:relative;overflow:hidden}
+.gmain img{width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(0,0,0,0.17));transition:transform 0.4s cubic-bezier(0.34,1.3,0.64,1)}
+.gmain:hover img{transform:scale(1.05)}
+.gthumbs{display:flex;gap:9px}
+.gth{width:50px;height:50px;background:var(--white);border-radius:10px;border:2px solid transparent;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gth.on{border-color:var(--g1);box-shadow:0 0 0 2px rgba(27,107,58,0.15)}
+.gth img{width:76%;height:76%;object-fit:contain}
+
+.dbody{background:var(--white);border-radius:22px 22px 0 0;margin-top:-10px;position:relative;z-index:2;flex-shrink:0}
+.dins{padding:20px 18px}
+.dname{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--dark);line-height:1.12;margin-bottom:4px}
+.dtag{font-size:11px;color:var(--muted);letter-spacing:0.3px;line-height:1.5;margin-bottom:12px}
+.drat{display:flex;align-items:center;gap:10px;padding:9px 13px;background:var(--cream);border-radius:12px;margin-bottom:12px}
+.dr-s{font-family:'Playfair Display',serif;font-size:21px;font-weight:800;color:var(--dark)}
+.dr-st span{font-size:13px;color:var(--gold)}
+.dr-c{font-size:12px;color:var(--muted)}
+/* SOLD COUNT */
+.sold-bar{display:flex;align-items:center;gap:8px;background:rgba(27,107,58,0.07);border:1px solid rgba(27,107,58,0.15);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.sb-ico{font-size:15px}
+.sb-txt{font-size:12px;color:var(--g1);font-weight:700}
+.sb-sub{font-size:10px;color:var(--muted);margin-top:1px}
+
+.coins-s{background:linear-gradient(135deg,#FBF3DF,#F5E9C8);border:1px solid rgba(200,146,42,0.28);border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.ci-i{width:32px;height:32px;background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;box-shadow:0 3px 8px rgba(200,146,42,0.3)}
+.ci-t strong{color:var(--gold4);display:block;font-size:13px;font-weight:800}
+.ci-t span{font-size:11px;color:var(--muted)}
+
+.pbox{background:linear-gradient(140deg,var(--g2) 0%,var(--g1) 100%);border-radius:16px;padding:17px 17px 14px;margin-bottom:16px;position:relative;overflow:hidden}
+.pb-glow{position:absolute;top:-15px;right:-15px;width:80px;height:80px;border-radius:50%;background:rgba(200,146,42,0.16)}
+.pb-p{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--white);margin-bottom:5px}
+.pb-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pb-mrp{font-size:14px;color:rgba(255,255,255,0.38);text-decoration:line-through}
+.pb-off{background:var(--gold2);color:var(--dark);padding:3px 10px;border-radius:100px;font-size:10px;font-weight:800}
+.pb-cpn{border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;display:flex;align-items:center;gap:8px}
+.cpntag{background:rgba(200,146,42,0.22);border:1px solid rgba(200,146,42,0.42);padding:3px 9px;border-radius:6px;font-size:10px;font-weight:800;color:#ECC97A;letter-spacing:0.5px}
+.cpntxt{font-size:11px;color:rgba(255,255,255,0.55)}
+/* URGENCY STOCK */
+.stock-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.stock-lbl{font-size:11px;font-weight:700;color:var(--muted)}
+.stock-bar{flex:1;height:6px;background:var(--border);border-radius:100px;overflow:hidden}
+.stock-fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--red));border-radius:100px}
+.stock-num{font-size:11px;font-weight:800;color:var(--red)}
+
+.vsec{margin-bottom:16px}
+.vlbl{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1.2px;margin-bottom:9px}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.vi{background:var(--cream);border:2px solid var(--border);border-radius:11px;padding:11px 7px;text-align:center;cursor:pointer;transition:all 0.2s}
+.vi.on{border-color:var(--g1);background:rgba(27,107,58,0.06)}
+.vi:active{transform:scale(0.94)}
+.vi-s{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px}
+.vi-p{font-size:10px;color:var(--muted)}
+
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.tit{background:var(--cream);border-radius:11px;padding:10px 4px;text-align:center}
+.ti-i{font-size:17px;margin-bottom:4px}
+.ti-l{font-size:9px;color:var(--muted);font-weight:700;line-height:1.3}
+
+.descbox{background:var(--cream);border-radius:14px;padding:16px;margin-bottom:4px}
+.db-h{font-size:11px;font-weight:800;color:var(--dark);letter-spacing:0.8px;margin-bottom:10px}
+.db-t{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px}
+.fp-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fp{background:rgba(27,107,58,0.08);border:1px solid rgba(27,107,58,0.16);color:var(--g1);padding:5px 10px;border-radius:100px;font-size:10px;font-weight:700}
+
+.buybar{background:var(--white);border-top:1px solid var(--border);padding:11px 16px;display:flex;gap:8px;flex-shrink:0}
+.qbox{display:flex;align-items:center;background:var(--cream);border:1.5px solid var(--border);border-radius:11px;overflow:hidden}
+.qb{width:38px;height:46px;background:none;border:none;font-size:19px;font-weight:300;cursor:pointer;color:var(--dark);display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+.qb:active{background:var(--border)}
+.qv{width:30px;text-align:center;font-size:14px;font-weight:800;color:var(--dark)}
+.bcart{flex:1;height:46px;background:var(--dark2);color:var(--white);border:none;border-radius:11px;font-size:12px;font-weight:800;cursor:pointer;transition:all 0.2s;letter-spacing:0.3px}
+.bcart:active{transform:scale(0.97)}
+.bbuy{flex:1;height:46px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--dark);border:none;border-radius:11px;font-size:12px;font-weight:800;letter-spacing:0.3px;cursor:pointer;box-shadow:0 4px 14px rgba(200,146,42,0.42);transition:all 0.2s}
+.bbuy:active{transform:scale(0.97)}
+
+/* ══════ CART ══════ */
+.chart{height:56px;background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--border);flex-shrink:0}
+.cht-l h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--dark)}
+.cht-l p{font-size:11px;color:var(--muted);margin-top:1px}
+.clr-btn{font-size:12px;font-weight:800;color:var(--red);background:none;border:none;cursor:pointer;padding:6px 10px;border-radius:8px;transition:background 0.2s}
+.clr-btn:active{background:rgba(214,59,59,0.08)}
+.cpn-row{background:var(--gold3);border-bottom:1px solid rgba(200,146,42,0.18);padding:9px 14px;display:flex;gap:8px;flex-shrink:0}
+.cpni{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-size:12px;font-family:'Outfit',sans-serif;background:var(--white);outline:none;color:var(--dark);transition:border-color 0.2s}
+.cpni:focus{border-color:var(--gold)}
+.cpnbtn{padding:9px 14px;background:var(--g1);color:var(--white);border:none;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.cpnbtn:active{background:var(--g2);transform:scale(0.96)}
+.clist{padding:12px 12px 8px;display:flex;flex-direction:column;gap:10px}
+.ci{background:var(--card);border-radius:16px;border:1px solid var(--border);display:flex;gap:11px;padding:12px;position:relative;transition:all 0.3s}
+.ci.out{opacity:0;transform:translateX(-30px) scale(0.95)}
+.ci-img{width:66px;height:66px;min-width:66px;background:linear-gradient(135deg,#F9F3E8,#EEE5D2);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ci-img img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.1))}
+.cid{flex:1;min-width:0}
+.cin{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.civ{font-size:10px;color:var(--muted);margin-bottom:8px}
+.cib{display:flex;align-items:center;justify-content:space-between}
+.cip{font-size:16px;font-weight:800;color:var(--dark)}
+.cimrp{font-size:10px;color:var(--muted2);text-decoration:line-through;display:block;margin-top:-1px}
+.ciqb{display:flex;align-items:center;background:var(--cream);border:1.5px solid var(--border);border-radius:9px;overflow:hidden}
+.cq{width:28px;height:28px;background:none;border:none;font-size:14px;cursor:pointer;color:var(--dark);display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+.cq:active{background:var(--border)}
+.cqv{width:24px;text-align:center;font-size:12px;font-weight:800;color:var(--dark)}
+.cidel{position:absolute;top:9px;right:9px;width:26px;height:26px;background:rgba(214,59,59,0.08);border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.cidel:active{background:rgba(214,59,59,0.18);transform:scale(0.88)}
+/* UPSELL in cart */
+.upsell-strip{margin:0 12px 10px;background:linear-gradient(135deg,rgba(27,107,58,0.07),rgba(27,107,58,0.12));border:1px dashed rgba(27,107,58,0.3);border-radius:13px;padding:11px 13px}
+.ups-ttl{font-size:11px;font-weight:800;color:var(--g1);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.ups-card{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:9px 11px}
+.ups-img{width:36px;height:36px;background:var(--cream2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ups-nm{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:1px}
+.ups-pr{font-size:11px;color:var(--muted)}
+.ups-add{margin-left:auto;padding:6px 12px;background:var(--g1);color:var(--white);border:none;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ups-add:active{transform:scale(0.94)}
+
+.delbar{margin:0 12px 10px;background:rgba(27,107,58,0.06);border:1px dashed rgba(27,107,58,0.28);border-radius:12px;padding:10px 12px}
+.db-tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.db-tx{font-size:11px;color:var(--g1);font-weight:700}
+.db-am{font-size:11px;font-weight:800;color:var(--g1)}
+.db-tr{height:5px;background:rgba(27,107,58,0.12);border-radius:100px;overflow:hidden}
+.db-fi{height:100%;background:linear-gradient(90deg,var(--g3),var(--g1));border-radius:100px;transition:width 0.7s cubic-bezier(0.34,1.2,0.64,1)}
+
+.osum{margin:0 12px 10px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px}
+.os-h{font-size:11px;font-weight:800;color:var(--dark);letter-spacing:0.5px;margin-bottom:11px}
+.os-r{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.os-l{font-size:13px;color:var(--muted)}
+.os-v{font-size:13px;font-weight:700;color:var(--dark)}
+.os-v.g{color:var(--g1)}.os-v.gd{color:var(--gold4)}
+.os-d{height:1px;background:var(--border);margin:9px 0}
+.os-tot{display:flex;justify-content:space-between;align-items:center}
+.os-tl{font-size:15px;font-weight:800;color:var(--dark)}
+.os-tv{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:var(--dark)}
+.sstrip{margin:0 12px 10px;background:rgba(27,107,58,0.07);border:1px solid rgba(27,107,58,0.18);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:9px}
+.ckbtn{margin:0 12px 8px;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;width:calc(100% - 24px);background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--white);border:none;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:0.4px;cursor:pointer;box-shadow:0 8px 22px rgba(27,107,58,0.32);transition:all 0.2s}
+.ckbtn:active{transform:scale(0.97)}
+.seclbl{text-align:center;font-size:10px;color:var(--muted);padding:0 12px 10px;display:flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0}
+
+/* ══════ PAYMENT ══════ */
+.pybar{height:56px;background:var(--white);display:flex;align-items:center;gap:12px;padding:0 15px;border-bottom:1px solid var(--border);flex-shrink:0}
+.py-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--dark)}
+.pysteps{display:flex;gap:5px;margin-left:auto}
+.pyst{width:22px;height:5px;border-radius:100px;background:var(--border);transition:background 0.3s}
+.pyst.d{background:var(--g1)}
+.pysum{background:linear-gradient(135deg,var(--g2),var(--g1));padding:18px 20px;flex-shrink:0;position:relative;overflow:hidden}
+.pysum::after{content:'';position:absolute;top:-25px;right:-25px;width:100px;height:100px;border-radius:50%;background:rgba(200,146,42,0.12)}
+.pys-l{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1.2px;font-weight:700;margin-bottom:4px}
+.pys-a{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--white)}
+.pys-i{font-size:12px;color:rgba(255,255,255,0.55);margin-top:4px}
+.pmopt{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);border:2px solid var(--border);border-radius:14px;cursor:pointer;transition:all 0.2s;margin-bottom:8px}
+.pmopt.on{border-color:var(--g1);background:rgba(27,107,58,0.04)}
+.pmopt:active{transform:scale(0.98)}
+.pmrad{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.2s}
+.pmopt.on .pmrad{border-color:var(--g1)}
+.pmdot{width:10px;height:10px;border-radius:50%;background:var(--g1);display:none}
+.pmopt.on .pmdot{display:block}
+.pmico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.pmnm{font-size:14px;font-weight:700;color:var(--dark)}
+.pmds{font-size:11px;color:var(--muted)}
+.upiw{padding:0 15px 11px}
+.upii{width:100%;border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;font-size:14px;font-family:'Outfit',sans-serif;background:var(--white);outline:none;color:var(--dark);transition:border-color 0.2s}
+.upii:focus{border-color:var(--g1)}
+.secbdgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 15px 12px}
+.sbi{background:var(--gold3);border-radius:12px;padding:11px;text-align:center}
+.sbi-i{font-size:17px;margin-bottom:3px}
+.sbi-t{font-size:9px;color:var(--muted);font-weight:700;line-height:1.4}
+.pybtn{margin:0 15px 10px;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;width:calc(100% - 30px);background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--dark);border:none;border-radius:14px;font-size:15px;font-weight:900;letter-spacing:0.4px;cursor:pointer;box-shadow:0 8px 22px rgba(200,146,42,0.42);transition:all 0.2s}
+.pybtn:active{transform:scale(0.97)}
+.pybtn.ld{opacity:0.7;pointer-events:none}
+
+/* ══════ SUCCESS ══════ */
+#pg-success{background:var(--g2)}
+.suc-bg{background:linear-gradient(160deg,var(--g2) 0%,var(--g1) 55%,#32965E 100%);min-height:100%;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.suc-bg::-webkit-scrollbar{display:none}
+/* CONFETTI */
+.confetti-wrap{position:absolute;top:0;left:0;right:0;height:200px;overflow:hidden;pointer-events:none;z-index:10}
+.cfe{position:absolute;width:8px;height:8px;border-radius:2px;animation:fall 3s linear infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(220px) rotate(360deg);opacity:0}}
+.suc-inner{padding:32px 22px 28px;text-align:center;position:relative}
+.suc-ring{width:100px;height:100px;background:rgba(255,255,255,0.12);border:2px solid rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;animation:pulse 2s infinite;font-size:46px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.25)}60%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.suc-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--white);margin-bottom:10px}
+.suc-sub{font-size:13px;color:rgba(255,255,255,0.68);line-height:1.7;margin-bottom:20px;font-weight:300}
+/* GHEE FACT */
+.ghee-fact{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:14px 16px;margin-bottom:20px;text-align:left}
+.gf-title{font-size:11px;font-weight:800;color:#ECC97A;letter-spacing:1px;margin-bottom:6px}
+.gf-txt{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.6;font-style:italic}
+.coins-won{background:rgba(200,146,42,0.22);border:1px solid rgba(200,146,42,0.4);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:18px;text-align:left}
+.cw-ico{font-size:26px}
+.cw-t strong{font-size:16px;font-weight:900;color:#ECC97A;display:block}
+.cw-t span{font-size:12px;color:rgba(255,255,255,0.6)}
+.ocard{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.15);border-radius:18px;padding:17px;margin-bottom:20px;text-align:left}
+.ocr{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.ocr:last-child{margin-bottom:0}
+.ocl{font-size:12px;color:rgba(255,255,255,0.52)}
+.ocv{font-size:13px;font-weight:700;color:var(--white)}
+.ocv.gd{color:#ECC97A}
+.ocv.gr{color:#7EE8A2}
+/* SHARE SECTION */
+.share-sec{margin-bottom:20px}
+.share-ttl{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:1px;font-weight:700;margin-bottom:10px}
+.share-btns{display:flex;gap:9px}
+.sh-btn{flex:1;height:42px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:var(--white);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s}
+.sh-btn:active{background:rgba(255,255,255,0.2);transform:scale(0.96)}
+.suc-track{width:100%;height:50px;background:var(--white);color:var(--g1);border:none;border-radius:14px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:10px;transition:opacity 0.2s}
+.suc-track:active{opacity:0.85}
+.suc-cont{width:100%;height:48px;background:rgba(255,255,255,0.12);color:var(--white);border:1.5px solid rgba(255,255,255,0.25);border-radius:14px;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.suc-cont:active{background:rgba(255,255,255,0.22)}
+
+/* ══════ ACCOUNT ══════ */
+.acchd{background:linear-gradient(135deg,var(--g2),var(--g1));padding:26px 20px;flex-shrink:0;position:relative;overflow:hidden}
+.acchd::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(200,146,42,0.12)}
+.acc-av{width:62px;height:62px;background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:12px;box-shadow:0 6px 18px rgba(200,146,42,0.35)}
+.acc-nm{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--white);margin-bottom:3px}
+.acc-em{font-size:12px;color:rgba(255,255,255,0.55)}
+.acc-cn{display:inline-flex;align-items:center;gap:7px;background:rgba(200,146,42,0.2);border:1px solid rgba(200,146,42,0.4);border-radius:100px;padding:6px 14px;margin-top:10px}
+.acc-cntxt{font-size:12px;color:#ECC97A;font-weight:700}
+.accmenu{padding:13px}
+.acssttl{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1.2px;padding:0 5px;margin-bottom:8px;margin-top:5px}
+.acit{display:flex;align-items:center;gap:12px;padding:13px 13px;background:var(--card);border:1px solid var(--border);border-radius:13px;cursor:pointer;transition:all 0.2s;margin-bottom:8px}
+.acit:active{background:var(--cream2);transform:scale(0.98)}
+.aciti{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.acitnm{font-size:14px;font-weight:700;color:var(--dark)}
+.acitds{font-size:11px;color:var(--muted)}
+.acitarr{color:var(--muted2);font-size:18px;font-weight:300;margin-left:auto}
+
+/* ══════ OVERLAYS ══════ */
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,0.6);z-index:500;display:none;align-items:flex-end;border-radius:50px;backdrop-filter:blur(4px)}
+.overlay.on{display:flex}
+.sheet{background:var(--white);border-radius:26px 26px 0 0;width:100%;animation:sUp 0.38s cubic-bezier(0.34,1.2,0.64,1);overflow:hidden}
+@keyframes sUp{from{transform:translateY(105%)}to{transform:translateY(0)}}
+.s-handle{width:36px;height:4px;background:var(--border);border-radius:100px;margin:12px auto 0}
+.s-hd{padding:15px 20px 13px;border-bottom:1px solid var(--border)}
+.s-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--dark);margin-bottom:3px}
+.s-sub{font-size:13px;color:var(--muted);line-height:1.5}
+.s-body{padding:15px 20px 20px}
+
+/* ADD TO CART POPUP */
+.atc-sheet{background:var(--white);border-radius:26px 26px 0 0;width:100%;animation:sUp 0.38s cubic-bezier(0.34,1.2,0.64,1);overflow:hidden}
+.atc-top{background:linear-gradient(135deg,var(--g2),var(--g1));padding:20px;display:flex;align-items:center;gap:14px}
+.atc-img{width:60px;height:60px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.atc-img img{width:80%;height:80%;object-fit:contain}
+.atc-nm{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white)}
+.atc-vol{font-size:11px;color:rgba(255,255,255,0.65);margin-top:2px}
+.atc-pr{font-size:18px;font-weight:800;color:#ECC97A;margin-top:4px}
+.atc-body{padding:16px 20px}
+.atc-msg{font-size:14px;color:var(--dark);font-weight:600;margin-bottom:14px;line-height:1.5}
+.atc-upsell{background:var(--cream);border-radius:12px;padding:12px 13px;margin-bottom:14px}
+.atc-u-ttl{font-size:10px;font-weight:800;color:var(--g1);letter-spacing:1px;margin-bottom:9px}
+.atc-uprd{display:flex;align-items:center;gap:10px}
+.atcu-img{width:36px;height:36px;background:var(--cream2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.atcu-nm{font-size:12px;font-weight:700;color:var(--dark)}
+.atcu-pr{font-size:11px;color:var(--muted)}
+.atcu-btn{margin-left:auto;padding:6px 11px;background:var(--g1);color:var(--white);border:none;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.atcu-btn:active{transform:scale(0.94)}
+.atc-btns{display:flex;gap:9px}
+.atc-cont{flex:1;height:46px;background:var(--cream);border:1.5px solid var(--border);border-radius:12px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:all 0.2s}
+.atc-cont:active{background:var(--cream2)}
+.atc-goto{flex:1;height:46px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--white);border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(27,107,58,0.3);transition:all 0.2s}
+.atc-goto:active{transform:scale(0.97)}
+
+/* EXIT POPUP */
+.ex-sheet{background:var(--white);border-radius:26px 26px 0 0;width:100%;animation:sUp 0.38s cubic-bezier(0.34,1.2,0.64,1);overflow:hidden}
+.ex-hero{background:linear-gradient(140deg,var(--g2),var(--g1));padding:26px 22px;text-align:center;position:relative;overflow:hidden}
+.ex-hero::before{content:'';position:absolute;top:-25px;right:-25px;width:100px;height:100px;border-radius:50%;background:rgba(200,146,42,0.14)}
+.ex-ico{font-size:44px;margin-bottom:10px;display:block}
+.ex-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--white);line-height:1.2;margin-bottom:7px}
+.ex-sub{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5}
+.ex-offer{margin:16px 18px 0;background:var(--gold3);border:2px dashed var(--gold);border-radius:16px;padding:15px;text-align:center}
+.ex-ol{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:1.2px;margin-bottom:5px}
+.ex-code{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--g1);letter-spacing:5px;margin-bottom:4px}
+.ex-od{font-size:12px;color:var(--muted)}
+.ex-tm{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px;font-size:12px;font-weight:800;color:var(--red)}
+.ex-pts{margin:13px 18px 0;background:rgba(27,107,58,0.05);border:1px solid rgba(27,107,58,0.12);border-radius:13px;padding:12px 13px}
+.ex-pt{display:flex;align-items:flex-start;gap:9px;margin-bottom:8px}
+.ex-pt:last-child{margin-bottom:0}
+.ex-pt-i{font-size:15px;width:22px;text-align:center;flex-shrink:0;margin-top:1px}
+.ex-pt-t{font-size:12px;color:var(--dark);line-height:1.4}
+.ex-btns{padding:14px 18px 0;display:flex;flex-direction:column;gap:8px}
+.ex-grab{width:100%;height:50px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--white);border:none;border-radius:14px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(27,107,58,0.3);transition:all 0.2s}
+.ex-grab:active{transform:scale(0.97)}
+.ex-no{width:100%;height:42px;background:none;border:1.5px solid var(--border);border-radius:14px;font-size:12px;color:var(--muted);cursor:pointer;transition:background 0.2s}
+.ex-no:active{background:var(--cream2)}
+.ex-reason-sec{display:none;padding:14px 18px 0}
+.ex-reason-ttl{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:10px}
+.ex-reasons{display:flex;flex-direction:column;gap:7px}
+.ex-r{padding:10px 13px;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;font-size:12px;color:var(--dark);cursor:pointer;transition:all 0.2s;text-align:left;display:flex;align-items:center;gap:8px}
+.ex-r:active{background:var(--cream2);transform:scale(0.98)}
+.ex-r-ico{font-size:16px;flex-shrink:0}
+
+/* COUPON POPUP */
+/* WISHLIST */
+.empty-s{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:55px 28px;text-align:center;flex:1}
+.es-i{font-size:54px;margin-bottom:16px}
+.es-t{font-family:'Playfair Display',serif;font-size:23px;font-weight:800;color:var(--dark);margin-bottom:8px}
+.es-s{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+.es-btn{padding:13px 28px;background:var(--g1);color:var(--white);border:none;border-radius:100px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(27,107,58,0.3)}
+.es-btn:active{transform:scale(0.95)}
+
+/* TOAST */
+.toast{
+  position:absolute;top:50px;left:50%;
+  transform:translateX(-50%) translateY(-16px);
+  background:var(--dark);color:var(--white);
+  padding:10px 18px;border-radius:100px;
+  font-size:12px;font-weight:700;
+  white-space:nowrap;z-index:700;
+  opacity:0;transition:all 0.3s cubic-bezier(0.34,1.3,0.64,1);
+  pointer-events:none;box-shadow:0 6px 22px rgba(0,0,0,0.28);max-width:300px;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+
+<!-- STATUS BAR -->
+<div class="sb">
+  <span class="sb-t" id="clock">9:41</span>
+  <div class="sb-r">
+    <svg width="15" height="11" fill="white" viewBox="0 0 15 11"><rect x="0" y="4" width="3" height="7" rx="1"/><rect x="4" y="2" width="3" height="9" rx="1"/><rect x="8" y="0" width="3" height="11" rx="1"/><rect x="12" y="1" width="3" height="9" rx="1" opacity="0.3"/></svg>
+    <svg width="16" height="11" fill="none" viewBox="0 0 16 11"><path d="M1 3C3 1.5 5.4 1 8 1s5 .5 7 2" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M3 5.5C4.5 4.2 6.2 3.5 8 3.5s3.5.7 5 2" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M5.5 8C6.3 7.3 7.1 7 8 7s1.7.3 2.5 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="10" r="1" fill="white"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="white" stroke-opacity="0.5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="white"/><path d="M23 4.5v3a2 2 0 0 0 0-3z" fill="white" fill-opacity="0.5"/></svg>
+  </div>
+</div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="nt on" id="nt-home" onclick="nav('home')">
+    <div class="ni"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>Home</span>
+  </button>
+  <button class="nt" id="nt-all" onclick="nav('home');setTimeout(scrollProds,120)">
+    <div class="ni"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+    <span>All</span>
+  </button>
+  <button class="nt" id="nt-cart" onclick="nav('cart')">
+    <div class="ni">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <div class="nbadge" id="navBadge" style="display:none">0</div>
+    </div>
+    <span>Cart</span>
+  </button>
+  <button class="nt" id="nt-wish" onclick="nav('wishlist')">
+    <div class="ni"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+    <span>Wishlist</span>
+  </button>
+  <button class="nt" id="nt-acc" onclick="nav('account')">
+    <div class="ni"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+    <span>Account</span>
+  </button>
+</nav>
+
+<!-- ════ HOME ════ -->
+<div class="pg on" id="pg-home">
+  <div class="tbar">
+    <div class="tlogo"><div class="tmark">🌿</div><div><div class="tname">VIVAAN</div><div class="tsubt">PURE FARM GOODS</div></div></div>
+    <div class="tright">
+      <div class="tibtn" onclick="toast('🔍 Search coming soon!')"><svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+      <div class="tibtn" onclick="nav('cart')"><svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><div class="tbdg" id="topBadge" style="display:none">0</div></div>
+    </div>
+  </div>
+  <div class="scr" id="homeScr">
+    <div class="hero">
+      <div class="hero-orb1"></div><div class="hero-orb2"></div>
+      <div class="h-pill">🌾 FARM DIRECT · BILONA METHOD · GUJARAT</div>
+      <h1 class="h-title">Pure <em>A2 Ghee</em><br>From Our Farm</h1>
+      <p class="h-sub">Traditionally churned by hand. Lab tested 70+ times.<br>Delivered fresh from Vivaan Farms to your kitchen.</p>
+      <button class="h-cta" onclick="scrollProds()">Explore Our Ghee <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+    <div class="urg"><div class="urg-dot"></div> 🔥 <strong>127 people</strong> bought Gir Cow Ghee in the last 24 hours!</div>
+    <div class="promo">🎁 CODE <strong style="margin:0 3px;letter-spacing:1px">PURE15</strong> → 15% OFF + FREE Delivery above ₹999</div>
+    <div class="social-proof">
+      <div class="sp-avatars">
+        <div class="spa">😊</div><div class="spa">👩</div><div class="spa">🧔</div><div class="spa">👴</div>
+      </div>
+      <div class="sp-txt" style="margin-left:14px"><strong>50,000+ families</strong> trust Vivaan Farms for their daily ghee. Rated ⭐4.9 on 12,000+ reviews.</div>
+    </div>
+    <div class="cats-row"><span class="cats-lbl">BROWSE BY CATEGORY</span></div>
+    <div class="cats-scr">
+      <div class="chip on" onclick="filterCat(this,'all')">🧈 All Products</div>
+      <div class="chip" onclick="filterCat(this,'ghee')">🐄 A2 Ghee</div>
+      <div class="chip" onclick="filterCat(this,'oil')">🫙 Desi Oils</div>
+      <div class="chip" onclick="filterCat(this,'combo')">🎁 Combos</div>
+      <div class="chip" onclick="filterCat(this,'super')">🌿 Superfoods</div>
+    </div>
+    <div class="sechd" id="prodSection">
+      <div><h2>Our Collection</h2><p>Handcrafted with traditional Bilona method</p></div>
+      <button class="see-all" onclick="filterCat(null,'all')">See All ›</button>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <!-- Testimonials -->
+    <div class="testimonials">
+      <div class="test-ttl" style="padding:0 2px">What Our Customers Say</div>
+      <div class="test-card">
+        <div class="tc-top"><div class="tc-ava">👩</div><div><div class="tc-nm">Priya S., Mumbai</div><div class="tc-loc">Verified Buyer · 3 months ago</div></div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+        <div class="tc-txt">"The aroma of this ghee fills the entire kitchen when you add it to a hot roti. My kids refused to eat without Vivaan ghee now! The bilona method makes such a difference."</div>
+        <div class="tc-prod">🛒 A2 Gir Cow Ghee – 500ml Glass Jar</div>
+      </div>
+      <div class="test-card">
+        <div class="tc-top"><div class="tc-ava">🧔</div><div><div class="tc-nm">Rajan K., Hyderabad</div><div class="tc-loc">Verified Buyer · 1 month ago</div></div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+        <div class="tc-txt">"Ordered the 2.5L dolchi for our family of 5. It lasted us 2 months and every single dal-chawal felt like a festival meal. Pure, golden, and absolutely divine."</div>
+        <div class="tc-prod">🛒 A2 Gir Cow Ghee – 2.5L Dolchi</div>
+      </div>
+    </div>
+    <div class="why">
+      <div class="why-bg"></div>
+      <div class="why-l">WHY VIVAAN FARMS?</div>
+      <div class="why-t">The <em>Purest Ghee</em><br>Your Family Deserves</div>
+      <div class="why-g">
+        <div class="wi"><div class="wi-i">🐄</div><div class="wi-t">Indigenous Gir Cows only</div></div>
+        <div class="wi"><div class="wi-i">🧈</div><div class="wi-t">Hand-churned Bilona method</div></div>
+        <div class="wi"><div class="wi-i">🔬</div><div class="wi-t">70+ purity lab tests</div></div>
+        <div class="wi"><div class="wi-i">🚜</div><div class="wi-t">Direct from our Gujarat farm</div></div>
+      </div>
+    </div>
+    <div style="height:6px"></div>
+  </div>
+</div>
+
+<!-- ════ DETAIL ════ -->
+<div class="pg" id="pg-detail">
+  <div class="dbar">
+    <button class="ibtn" onclick="goBack('home')"><svg width="17" height="17" fill="none" stroke="#18120A" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="dbar-title">Product Details</div>
+    <div class="dbar-r">
+      <button class="ibtn" onclick="shareP()"><svg width="15" height="15" fill="none" stroke="#18120A" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+      <button class="ibtn" id="dwishBtn" onclick="toggleDetWish()"><svg width="15" height="15" fill="none" stroke="#C8922A" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+    </div>
+  </div>
+  <div class="scr">
+    <div class="gall">
+      <div class="gall-bg"></div>
+      <div class="gmain"><img id="dImg" src="" alt="Product"></div>
+      <div class="gthumbs" id="dThumbs"></div>
+    </div>
+    <div class="live-viewers"><div class="lv-dot"></div><span id="liveCount">14 people</span> are viewing this right now</div>
+    <div class="dbody">
+      <div class="dins">
+        <div class="dname" id="dName">A2 Gir Cow Ghee</div>
+        <div class="dtag">GIR COWS OF GUJARAT · BILONA-CHURNED · 70+ QUALITY CHECKS</div>
+        <div class="drat">
+          <span class="dr-s" id="dRat">4.9</span>
+          <div class="dr-st" id="dStars"></div>
+          <span class="dr-c" id="dRevs">547 verified reviews</span>
+        </div>
+        <div class="sold-bar">
+          <div class="sb-ico">🔥</div>
+          <div><div class="sb-txt" id="dSold">2,341 units sold this month!</div><div class="sb-sub">Last ordered 4 mins ago from Bengaluru</div></div>
+        </div>
+        <div class="coins-s">
+          <div class="ci-i">🪙</div>
+          <div class="ci-t"><strong id="dCoins">Earn 284 Purity Coins</strong><span>Redeem ₹1 per coin on next order</span></div>
+        </div>
+        <div class="pbox">
+          <div class="pb-glow"></div>
+          <div class="pb-p" id="dPrice">₹5,684</div>
+          <div class="pb-row"><span class="pb-mrp" id="dMrp">₹5,800</span><span class="pb-off" id="dOff">2% OFF</span></div>
+          <div class="pb-cpn"><span class="cpntag">PURE15</span><span class="cpntxt" id="dCpnTxt">Best price ₹4,831 with coupon</span></div>
+        </div>
+        <div class="stock-row">
+          <span class="stock-lbl">Stock:</span>
+          <div class="stock-bar"><div class="stock-fill" id="dStockFill" style="width:28%"></div></div>
+          <span class="stock-num" id="dStockNum">Only 7 left!</span>
+        </div>
+        <div class="vsec">
+          <div class="vlbl">SELECT SIZE</div>
+          <div class="vgrid" id="dVars"></div>
+        </div>
+        <div class="tgrid">
+          <div class="tit"><div class="ti-i">🚚</div><div class="ti-l">Free Delivery</div></div>
+          <div class="tit"><div class="ti-i">🛡️</div><div class="ti-l">30-Day Return</div></div>
+          <div class="tit"><div class="ti-i">🧪</div><div class="ti-l">Lab Tested</div></div>
+          <div class="tit"><div class="ti-i">🐄</div><div class="ti-l">Farm Direct</div></div>
+        </div>
+        <div class="descbox">
+          <div class="db-h">ABOUT THIS PRODUCT</div>
+          <p class="db-t" id="dDesc">Made in the farms of Gujarat, our A2 Gir Cow Ghee is crafted from milk of indigenous Gir Cows using the ancient Bilona method — churned from curd, not cream. Every spoonful carries the natural richness of A2 beta-casein protein, CLA, Omega-3 fatty acids and fat-soluble vitamins.</p>
+          <p class="db-t">Light on your gut, rich in flavour, and deeply nourishing. The golden colour and the divine nutty aroma are signs of its unmatched purity. No additives, no shortcuts. 100% pure.</p>
+          <div class="fp-row">
+            <span class="fp">🌿 Bilona Method</span><span class="fp">🐄 A2 Certified</span><span class="fp">🔬 Lab Tested</span><span class="fp">🏡 Farm Direct</span><span class="fp">🌾 Gujarat Origin</span>
+          </div>
+        </div>
+        <div style="height:4px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="buybar">
+    <div class="qbox"><button class="qb" onclick="chgQ(-1)">−</button><span class="qv" id="dQty">1</span><button class="qb" onclick="chgQ(1)">+</button></div>
+    <button class="bcart" onclick="doAddCart()">Add to Cart</button>
+    <button class="bbuy" onclick="doBuyNow()">Buy Now ✦</button>
+  </div>
+</div>
+
+<!-- ════ CART ════ -->
+<div class="pg" id="pg-cart">
+  <div class="chart">
+    <div class="cht-l"><h2>My Cart</h2><p id="cntLbl">0 items</p></div>
+    <button class="clr-btn" onclick="clearAll()">Clear All</button>
+  </div>
+  <div class="scr">
+    <div class="cpn-row">
+      <input class="cpni" id="cpni" placeholder="Try PURE15 or STAY20 for extra savings 🎁">
+      <button class="cpnbtn" onclick="applyCpn()">APPLY</button>
+    </div>
+    <div class="clist" id="clist"></div>
+    <div id="upsellWrap" style="display:none">
+      <div class="upsell-strip">
+        <div class="ups-ttl">🛒 Customers also bought</div>
+        <div class="atc-uprd">
+          <div class="atcu-img">🧈</div>
+          <div><div class="atcu-nm">Desi Cow Ghee 500ml</div><div class="atcu-pr">₹1,050 · Save 12%</div></div>
+          <button class="atcu-btn" onclick="upsellAdd()">+ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="delbar" id="delbar">
+      <div class="db-tp"><span class="db-tx" id="dltxt">🚚 Add more for FREE delivery</span><span class="db-am" id="dlamt"></span></div>
+      <div class="db-tr"><div class="db-fi" id="dlfi"></div></div>
+    </div>
+    <div class="osum" id="osum">
+      <div class="os-h">ORDER SUMMARY</div>
+      <div class="os-r"><span class="os-l">Subtotal</span><span class="os-v" id="osub"></span></div>
+      <div class="os-r"><span class="os-l" id="odislbl">Discount</span><span class="os-v g" id="odis"></span></div>
+      <div class="os-r"><span class="os-l">Purity Coins (−200 🪙)</span><span class="os-v gd">−₹200</span></div>
+      <div class="os-r"><span class="os-l">Delivery</span><span class="os-v g">FREE 🚚</span></div>
+      <div class="os-d"></div>
+      <div class="os-tot"><span class="os-tl">Total Payable</span><span class="os-tv" id="ototal"></span></div>
+    </div>
+    <div class="sstrip" id="sstrip"><span style="font-size:20px">🎉</span><div><div style="font-size:13px;font-weight:800;color:var(--g1)" id="savetxt"></div><div style="font-size:11px;color:var(--muted)">Inclusive of coupon + Purity Coins</div></div></div>
+    <div style="height:8px"></div>
+  </div>
+  <button class="ckbtn" onclick="nav('payment')">Proceed to Checkout <svg width="15" height="15" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+  <div class="seclbl"><svg width="11" height="11" fill="none" stroke="#7B6A50" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 100% secure · SSL encrypted · Razorpay</div>
+</div>
+
+<!-- ════ PAYMENT ════ -->
+<div class="pg" id="pg-payment">
+  <div class="pybar">
+    <button class="ibtn" onclick="nav('cart')"><svg width="17" height="17" fill="none" stroke="#18120A" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="py-title">Secure Payment</div>
+    <div class="pysteps"><div class="pyst d"></div><div class="pyst d"></div><div class="pyst"></div></div>
+  </div>
+  <div class="scr">
+    <div class="pysum">
+      <div class="pys-l">AMOUNT TO PAY</div>
+      <div class="pys-a" id="pyamt">₹7,266</div>
+      <div class="pys-i" id="pyinfo">3 items · Vivaan Farms · PURE15 ✓</div>
+    </div>
+    <div style="padding:14px 15px 8px">
+      <div style="font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1.2px;margin-bottom:11px">CHOOSE PAYMENT METHOD</div>
+      <div class="pmopt on" onclick="selPM(this,'upi')"><div class="pmrad"><div class="pmdot"></div></div><div class="pmico" style="background:#EEF2FF">📱</div><div><div class="pmnm">UPI / GPay / PhonePe</div><div class="pmds">Instant · Safest method</div></div></div>
+      <div class="pmopt" onclick="selPM(this,'card')"><div class="pmrad"><div class="pmdot"></div></div><div class="pmico" style="background:#FFF0F0">💳</div><div><div class="pmnm">Credit / Debit Card</div><div class="pmds">Visa, Mastercard, RuPay</div></div></div>
+      <div class="pmopt" onclick="selPM(this,'net')"><div class="pmrad"><div class="pmdot"></div></div><div class="pmico" style="background:#F0FFF5">🏦</div><div><div class="pmnm">Net Banking</div><div class="pmds">All major Indian banks</div></div></div>
+      <div class="pmopt" onclick="selPM(this,'cod')"><div class="pmrad"><div class="pmdot"></div></div><div class="pmico" style="background:#FFFBEF">💵</div><div><div class="pmnm">Cash on Delivery</div><div class="pmds">Pay when it arrives at your door</div></div></div>
+    </div>
+    <div class="upiw" id="upiw">
+      <input class="upii" id="upii" placeholder="Enter UPI ID (e.g. name@upi or 9876543210@ybl)">
+    </div>
+    <div class="secbdgs">
+      <div class="sbi"><div class="sbi-i">🔒</div><div class="sbi-t">256-bit SSL Encrypted</div></div>
+      <div class="sbi"><div class="sbi-i">✅</div><div class="sbi-t">RBI Approved Payment</div></div>
+      <div class="sbi"><div class="sbi-i">🔄</div><div class="sbi-t">30-Day Easy Returns</div></div>
+    </div>
+    <div style="margin:0 15px 14px;background:linear-gradient(135deg,rgba(27,107,58,0.07),rgba(27,107,58,0.12));border:1px dashed rgba(27,107,58,0.28);border-radius:13px;padding:13px 14px">
+      <div style="font-size:11px;font-weight:800;color:var(--g1);margin-bottom:9px">🌿 Why thousands choose Vivaan Farms</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.7">✔ Pure A2 Gir Cow Ghee, bilona-churned in Gujarat<br>✔ 70+ quality tests — certified pure by NABL labs<br>✔ No additives, no chemicals, no shortcuts<br>✔ Trusted by 50,000+ families across India</div>
+    </div>
+  </div>
+  <button class="pybtn" id="pybtn" onclick="doPay()">🔒 Pay <span id="pyBtnAmt">₹7,266</span> Securely</button>
+  <div class="seclbl"><svg width="11" height="11" fill="none" stroke="#7B6A50" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Powered by Razorpay</div>
+</div>
+
+<!-- ════ SUCCESS ════ -->
+<div class="pg" id="pg-success" style="bottom:0">
+  <div class="suc-bg" id="sucBg">
+    <div class="confetti-wrap" id="confettiWrap"></div>
+    <div class="suc-inner">
+      <div class="suc-ring">✅</div>
+      <div class="suc-title">Order Placed! 🌿</div>
+      <p class="suc-sub">Your pure A2 Gir Cow Ghee is being lovingly packed at Vivaan Farms, Gujarat. Your kitchen is about to smell amazing! 🧈</p>
+      <div class="coins-won">
+        <div class="cw-ico">🪙</div>
+        <div class="cw-t"><strong>+545 Purity Coins Earned!</strong><span>Worth ₹54 · Valid 90 days · Use on next ghee order</span></div>
+      </div>
+      <div class="ghee-fact">
+        <div class="gf-title">💛 DID YOU KNOW?</div>
+        <div class="gf-txt">"A2 Gir Cow Ghee is rich in Butyric acid — it feeds your gut bacteria, reduces inflammation, and improves digestion. One teaspoon a day keeps the doctor away!"</div>
+      </div>
+      <div class="ocard">
+        <div class="ocr"><span class="ocl">Order ID</span><span class="ocv">#VF-2024-8842</span></div>
+        <div class="ocr"><span class="ocl">Products</span><span class="ocv">3 items</span></div>
+        <div class="ocr"><span class="ocl">Amount Paid</span><span class="ocv gd">₹7,266</span></div>
+        <div class="ocr"><span class="ocl">Expected Delivery</span><span class="ocv">3–5 Business Days 📦</span></div>
+        <div class="ocr"><span class="ocl">Total Saved</span><span class="ocv gr">₹1,518 🎉</span></div>
+      </div>
+      <div class="share-sec">
+        <div class="share-ttl">SHARE YOUR ORDER & GET ₹100 CASHBACK</div>
+        <div class="share-btns">
+          <button class="sh-btn" onclick="toast('📲 WhatsApp share opened!')">📲 WhatsApp</button>
+          <button class="sh-btn" onclick="toast('🔗 Link copied!')">🔗 Copy Link</button>
+          <button class="sh-btn" onclick="toast('📸 Story shared!')">📸 Story</button>
+        </div>
+      </div>
+      <button class="suc-track" onclick="toast('📦 Order #VF-2024-8842 is being packed!')">📦 Track My Order</button>
+      <button class="suc-cont" onclick="nav('home');resetCart()">← Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ WISHLIST ════ -->
+<div class="pg" id="pg-wishlist">
+  <div class="tbar" style="background:var(--g2)"><div class="tlogo"><div class="tmark">❤️</div><div><div class="tname" style="font-size:19px">Wishlist</div></div></div></div>
+  <div class="scr"><div id="wishContent"></div></div>
+</div>
+
+<!-- ════ ACCOUNT ════ -->
+<div class="pg" id="pg-account">
+  <div class="scr">
+    <div class="acchd">
+      <div class="acc-av">👤</div>
+      <div class="acc-nm">Arjun Sharma</div>
+      <div class="acc-em">arjun.sharma@gmail.com</div>
+      <div class="acc-cn"><span style="font-size:15px">🪙</span><span class="acc-cntxt">1,245 Purity Coins · worth ₹124</span></div>
+    </div>
+    <div class="accmenu">
+      <div class="acssttl">MY ORDERS</div>
+      <div class="acit" onclick="toast('📦 3 orders delivered · 1 on the way!')"><div class="aciti" style="background:#EEF9F0">📦</div><div><div class="acitnm">My Orders</div><div class="acitds">Track & manage your orders</div></div><div class="acitarr">›</div></div>
+      <div class="acit" onclick="nav('wishlist')"><div class="aciti" style="background:#FFF0F5">❤️</div><div><div class="acitnm">Wishlist</div><div class="acitds">Your saved products</div></div><div class="acitarr">›</div></div>
+      <div class="acssttl">ACCOUNT</div>
+      <div class="acit" onclick="toast('🏠 Add or update delivery address')"><div class="aciti" style="background:#F0F4FF">🏠</div><div><div class="acitnm">Delivery Address</div><div class="acitds">Manage your addresses</div></div><div class="acitarr">›</div></div>
+      <div class="acit" onclick="toast('🪙 1,245 coins = ₹124 savings on next order!')"><div class="aciti" style="background:#FFFAEC">🪙</div><div><div class="acitnm">Purity Coins</div><div class="acitds">1,245 coins · expires in 45 days</div></div><div class="acitarr">›</div></div>
+      <div class="acit" onclick="toast('📞 Support: 1800-VIVAAN (Mon–Sat 9am–6pm)')"><div class="aciti" style="background:#F5F0FF">📞</div><div><div class="acitnm">Help & Support</div><div class="acitds">Call, chat or email us</div></div><div class="acitarr">›</div></div>
+      <div class="acssttl">ABOUT US</div>
+      <div class="acit" onclick="toast('🌿 Vivaan Farms — Pure A2 Ghee since 2018, Gujarat')"><div class="aciti" style="background:#EEF9F0">🌿</div><div><div class="acitnm">About Vivaan Farms</div><div class="acitds">Our story, mission & farm</div></div><div class="acitarr">›</div></div>
+      <div style="height:14px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ OVERLAYS ════ -->
+
+<!-- ADD TO CART POPUP -->
+<div class="overlay" id="atcOv">
+  <div class="atc-sheet">
+    <div class="atc-top">
+      <div class="atc-img"><img id="atcImg" src="" style="width:80%;height:80%;object-fit:contain"></div>
+      <div><div class="atc-nm" id="atcNm"></div><div class="atc-vol" id="atcVol"></div><div class="atc-pr" id="atcPr"></div></div>
+    </div>
+    <div class="atc-body">
+      <div class="atc-msg" id="atcMsg">🎉 Awesome choice! A2 Gir Cow Ghee added to your cart. Your kitchen is going to smell divine!</div>
+      <div class="atc-upsell" id="atcUpsell">
+        <div class="atc-u-ttl">🌟 CUSTOMERS ALSO LOVE</div>
+        <div class="atc-uprd">
+          <div class="atcu-img">🫙</div>
+          <div><div class="atcu-nm" id="atcUpNm">Cold Press Coconut Oil 1L</div><div class="atcu-pr" id="atcUpPr">₹699 · Save 18%</div></div>
+          <button class="atcu-btn" onclick="upsellFromAtc()">+ Add</button>
+        </div>
+      </div>
+      <div class="atc-btns">
+        <button class="atc-cont" onclick="closeAtc()">← Continue Shopping</button>
+        <button class="atc-goto" onclick="closeAtc();nav('cart')">View Cart 🛒</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXIT POPUP -->
+<div class="overlay" id="exitOv">
+  <div class="ex-sheet">
+    <div style="width:36px;height:4px;background:rgba(200,200,200,0.5);border-radius:100px;margin:12px auto 0"></div>
+    <div class="ex-hero">
+      <span class="ex-ico">🧈</span>
+      <div class="ex-title" id="exTitle">Wait — Your Ghee<br>Awaits You!</div>
+      <p class="ex-sub" id="exSub">Don't leave without the purest A2 Ghee your family deserves.</p>
+    </div>
+    <div class="ex-offer">
+      <div class="ex-ol">YOUR EXCLUSIVE EXIT OFFER</div>
+      <div class="ex-code">STAY20</div>
+      <div class="ex-od">Extra <strong>20% OFF</strong> your entire cart — today only!</div>
+      <div class="ex-tm">⏱️ Offer expires in: <span id="exTimer">09:59</span></div>
+    </div>
+    <div class="ex-pts">
+      <div style="font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.8px;margin-bottom:9px">WHY VIVAAN FARMS IS DIFFERENT</div>
+      <div class="ex-pt"><span class="ex-pt-i">🐄</span><span class="ex-pt-t"><strong>100% A2 milk</strong> from indigenous Gir cows — not commercial dairy</span></div>
+      <div class="ex-pt"><span class="ex-pt-i">🧈</span><span class="ex-pt-t"><strong>Bilona method</strong> — curd is hand-churned, not centrifuged like mass brands</span></div>
+      <div class="ex-pt"><span class="ex-pt-i">🔬</span><span class="ex-pt-t"><strong>70+ NABL lab tests</strong> — every batch certified before shipping</span></div>
+      <div class="ex-pt"><span class="ex-pt-i">💛</span><span class="ex-pt-t">Rich in <strong>CLA, Omega-3, Vitamin A, D, E, K</strong> — proven benefits</span></div>
+    </div>
+    <div class="ex-btns" id="exBtns">
+      <button class="ex-grab" onclick="grabExit()">🎁 Yes! Apply STAY20 &amp; Save More</button>
+      <button class="ex-no" onclick="showExitReason()">No thanks, I don't want to save</button>
+    </div>
+    <div class="ex-reason-sec" id="exReasonSec">
+      <div class="ex-reason-ttl">😮 Really? Can you tell us why?</div>
+      <div class="ex-reasons">
+        <button class="ex-r" onclick="exReason('price')"><span class="ex-r-ico">💰</span>Price seems high</button>
+        <button class="ex-r" onclick="exReason('think')"><span class="ex-r-ico">🤔</span>Just browsing, need to think</button>
+        <button class="ex-r" onclick="exReason('compare')"><span class="ex-r-ico">🔍</span>Comparing with other brands</button>
+        <button class="ex-r" onclick="exReason('other')"><span class="ex-r-ico">👋</span>Other reason</button>
+      </div>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+</div>
+
+<!-- COUPON SUCCESS POPUP -->
+<div class="overlay" id="cpnOv">
+  <div class="sheet">
+    <div class="s-handle"></div>
+    <div class="s-hd"><div class="s-title">🎉 Coupon Applied!</div><div class="s-sub" id="cpnSubTxt"></div></div>
+    <div class="s-body">
+      <div style="background:var(--gold3);border:2px dashed var(--gold);border-radius:14px;padding:18px;text-align:center;margin-bottom:15px">
+        <div style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:4px;font-weight:700">TOTAL SAVINGS</div>
+        <div style="font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--g1)" id="cpnSavAmt">₹1,318</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">on this order 🎊</div>
+      </div>
+      <div style="background:rgba(27,107,58,0.06);border-radius:11px;padding:11px 13px;margin-bottom:14px;font-size:12px;color:var(--muted);line-height:1.6">
+        🌿 <strong style="color:var(--g1)">Pro tip:</strong> Stack your Purity Coins (−₹200) with this coupon for maximum savings on the purest A2 Ghee in India!
+      </div>
+      <button style="width:100%;height:48px;background:var(--g1);color:white;border:none;border-radius:13px;font-size:14px;font-weight:800;cursor:pointer" onclick="closeCpnOv()">Let's Go! Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════
+//  SVG GENERATORS
+// ══════════════════════
+const mkG = (c1,c2,lbl) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220'><ellipse cx='100' cy='120' rx='74' ry='82' fill='${c1}' opacity='0.1'/><ellipse cx='100' cy='63' rx='52' ry='14' fill='${c2}'/><rect x='44' y='60' width='112' height='132' rx='11' fill='${c1}'/><rect x='50' y='62' width='100' height='128' rx='9' fill='${c2}'/><rect x='62' y='88' width='76' height='60' rx='6' fill='white' opacity='0.55'/><text x='100' y='120' text-anchor='middle' font-size='8' font-family='Georgia,serif' fill='#704214' font-weight='bold'>VIVAAN FARMS</text><text x='100' y='132' text-anchor='middle' font-size='7' fill='#704214'>${lbl}</text><ellipse cx='100' cy='196' rx='54' ry='10' fill='#C0A060' opacity='0.35'/></svg>`)}`;
+const mkC = () => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220'><rect x='12' y='66' width='88' height='122' rx='10' fill='#E8C87A'/><rect x='100' y='66' width='88' height='122' rx='10' fill='#D4A94A'/><text x='56' y='134' text-anchor='middle' font-size='7' fill='#704214' font-weight='bold'>DESI</text><text x='144' y='134' text-anchor='middle' font-size='7' fill='#5A3410' font-weight='bold'>GIR</text><text x='100' y='108' text-anchor='middle' font-size='8' fill='#704214' font-weight='bold'>VIVAAN</text></svg>`)}`;
+
+// ══════════════════════
+//  PRODUCTS DATA
+// ══════════════════════
+const PRODS = [
+  {id:1,name:'A2 Gir Cow Ghee',vol:'2.5L Dolchi',price:5684,mrp:5800,off:'2%',rat:4.9,revs:'1.2k',coins:284,sold:'2,341',cat:'ghee',stock:7,badges:['2% OFF','⭐ TOP RATED'],img:mkG('#E8C87A','#D4A94A','A2 GIR COW'),vars:[{s:'500ml',p:1250},{s:'1L',p:2400},{s:'2.5L',p:5684,on:1},{s:'5L',p:10913}]},
+  {id:2,name:'Desi & Gir Combo',vol:'500ml × 2 Jars',price:1850,mrp:2295,off:'19%',rat:5.0,revs:'892',coins:92,sold:'1,108',cat:'combo',stock:13,badges:['19% OFF','🎁 COMBO'],img:mkC(),vars:[{s:'500ml×2',p:1850,on:1},{s:'1L×2',p:3600}]},
+  {id:3,name:'A2 Gir Cow Ghee',vol:'500ml Glass Jar',price:1250,mrp:0,off:'',rat:4.8,revs:'1.8k',coins:62,sold:'3,900',cat:'ghee',stock:22,badges:['🔥 BEST SELLER'],img:mkG('#F5D88A','#FAECC8','GIR COW GHEE'),vars:[{s:'250ml',p:680},{s:'500ml',p:1250,on:1},{s:'1L',p:2400}]},
+  {id:4,name:'Desi Buffalo Ghee',vol:'5L Dolchi',price:6548,mrp:6750,off:'20%',rat:4.7,revs:'567',coins:327,sold:'780',cat:'ghee',stock:5,badges:['20% OFF'],img:mkG('#DCDCDC','#B8B8B8','BUFFALO GHEE'),vars:[{s:'1L',p:1500},{s:'2.5L',p:3500},{s:'5L',p:6548,on:1}]},
+  {id:5,name:'Cold Press Coconut Oil',vol:'1L Glass Bottle',price:699,mrp:850,off:'18%',rat:4.6,revs:'340',coins:34,sold:'560',cat:'oil',stock:18,badges:['18% OFF','🆕 NEW'],img:mkG('#C8E8D4','#90C8A0','COCONUT OIL'),vars:[{s:'500ml',p:399},{s:'1L',p:699,on:1}]},
+  {id:6,name:'Desi Cow Ghee',vol:'1 Litre Jar',price:2400,mrp:2800,off:'14%',rat:4.7,revs:'910',coins:120,sold:'1,450',cat:'ghee',stock:9,badges:['14% OFF'],img:mkG('#E0D0A8','#C8B880','DESI COW'),vars:[{s:'500ml',p:1250},{s:'1L',p:2400,on:1},{s:'2.5L',p:5684}]},
+];
+
+// ══════════════════════
+//  STATE
+// ══════════════════════
+let cart = [
+  {id:1,name:'A2 Gir Cow Ghee',vol:'2.5L Dolchi',price:5684,mrp:5800,qty:1,img:PRODS[0].img},
+  {id:2,name:'Desi & Gir Combo',vol:'500ml × 2 Jars',price:1850,mrp:2295,qty:1,img:PRODS[1].img},
+  {id:3,name:'A2 Gir Cow Ghee',vol:'500ml Glass Jar',price:1250,mrp:0,qty:1,img:PRODS[2].img},
+];
+let wish=[], cpnCode='', cpnPct=0, curProd=PRODS[0], exitShown=false, exitTmr=null;
+
+// ══════════════════════
+//  NAVIGATION
+// ══════════════════════
+const navMap={home:'nt-home',cart:'nt-cart',wishlist:'nt-wish',account:'nt-acc'};
+function nav(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('on');
+  const nt=document.getElementById(navMap[id]);
+  if(nt)nt.classList.add('on');
+  if(id==='cart')renderCart();
+  if(id==='wishlist')renderWish();
+  if(id==='home')renderProds(null);
+  // scroll to top
+  const scr=pg&&pg.querySelector('.scr');
+  if(scr)scr.scrollTop=0;
+}
+function goBack(to){
+  if(to==='home'&&cart.length>0&&!exitShown){
+    setTimeout(()=>{exitShown=true;showExit();},400);
+  }
+  nav(to);
+}
+function scrollProds(){
+  const el=document.getElementById('prodSection');
+  const scr=document.getElementById('homeScr');
+  if(el&&scr)scr.scrollTo({top:el.offsetTop-10,behavior:'smooth'});
+  const nt=document.getElementById('nt-all');
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  if(nt)nt.classList.add('on');
+}
+
+// ══════════════════════
+//  PRODUCTS
+// ══════════════════════
+function renderProds(filter){
+  const grid=document.getElementById('pgrid');
+  const list=filter?PRODS.filter(p=>p.cat===filter):PRODS;
+  grid.innerHTML=list.map(p=>{
+    const inCart=cart.some(c=>c.id===p.id);
+    const inWish=wish.some(w=>w.id===p.id);
+    const stockLow=p.stock<=10;
+    return `
+    <div class="pc" onclick="openDet(${p.id})">
+      <div class="pimg">
+        <div class="pbdgs">${p.badges.map(b=>`<span class="pbd ${b.includes('OFF')||b.includes('SELLER')||b.includes('NEW')?'pbd-g':b.includes('COMBO')?'pbd-o':'pbd-d'}">${b}</span>`).join('')}</div>
+        <button class="pc-wish ${inWish?'':''}\" onclick="event.stopPropagation();togWish(${p.id})" style="${inWish?'background:#FFF0F0':''}">
+          <svg width="13" height="13" fill="${inWish?'#E04040':'none'}" stroke="${inWish?'#E04040':'#C8922A'}" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <img src="${p.img}" alt="${p.name}">
+        ${stockLow?`<div class="pc-stock"><div class="pc-stock-dot"></div><span class="pc-stock-txt">Only ${p.stock} left!</span></div>`:''}
+      </div>
+      <div class="pinfo">
+        <div class="pname">${p.name}</div>
+        <div class="pvol">${p.vol}</div>
+        <div class="pstars"><div class="pst">${'<span>★</span>'.repeat(Math.floor(p.rat))}${p.rat%1?'<span style="opacity:0.4">★</span>':''}</div><span>${p.rat} (${p.revs})</span></div>
+        <div class="ppr"><span class="pnow">₹${p.price.toLocaleString('en-IN')}</span>${p.mrp?`<span class="pwas">₹${p.mrp.toLocaleString('en-IN')}</span>`:''}</div>
+        <button class="padd ${inCart?'done':''}" onclick="event.stopPropagation();doAdd(${p.id})">
+          ${inCart?`<svg width="11" height="11" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>ADDED ✓`:`<svg width="11" height="11" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>ADD TO CART`}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterCat(el,cat){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  if(el)el.classList.add('on');
+  renderProds(cat==='all'?null:cat);
+}
+
+// ══════════════════════
+//  DETAIL
+// ══════════════════════
+function openDet(id){
+  const p=PRODS.find(x=>x.id===id);
+  if(!p)return;
+  curProd={...p};
+  document.getElementById('dName').textContent=p.name;
+  document.getElementById('dRat').textContent=p.rat;
+  document.getElementById('dRevs').textContent=p.revs+' verified reviews';
+  document.getElementById('dCoins').textContent='Earn '+p.coins+' Purity Coins';
+  document.getElementById('dSold').textContent=p.sold+' units sold this month!';
+  document.getElementById('dPrice').textContent='₹'+p.price.toLocaleString('en-IN');
+  const hasMrp=p.mrp>0;
+  document.getElementById('dMrp').style.display=hasMrp?'':'none';
+  document.getElementById('dOff').style.display=hasMrp?'':'none';
+  if(hasMrp){document.getElementById('dMrp').textContent='₹'+p.mrp.toLocaleString('en-IN');document.getElementById('dOff').textContent=p.off+' OFF';}
+  document.getElementById('dCpnTxt').textContent='Best price ₹'+Math.round(p.price*0.85).toLocaleString('en-IN')+' with coupon';
+  const stockPct=Math.min(100,(p.stock/30)*100);
+  document.getElementById('dStockFill').style.width=stockPct+'%';
+  document.getElementById('dStockNum').textContent=p.stock<=10?'Only '+p.stock+' left!':p.stock+' in stock';
+  // Live viewers
+  document.getElementById('liveCount').textContent=(8+Math.floor(Math.random()*20))+' people';
+  // Main img
+  document.getElementById('dImg').src=p.img;
+  // Thumbs
+  const th=document.getElementById('dThumbs');
+  th.innerHTML=[p.img,p.img,p.img,p.img].map((im,i)=>`<div class="gth ${i===0?'on':''}" onclick="setThumb(this,'${im}')"><img src="${im}"></div>`).join('');
+  // Variants
+  const vg=document.getElementById('dVars');
+  vg.innerHTML=p.vars.map((v,i)=>`<div class="vi ${v.on?'on':''}" onclick="selVar(this,${v.p},'${v.s}')""><div class="vi-s">${v.s}</div><div class="vi-p">₹${v.p.toLocaleString('en-IN')}</div></div>`).join('');
+  // Wish btn
+  updDetWish();
+  document.getElementById('dQty').textContent='1';
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  document.getElementById('pg-detail').classList.add('on');
+  document.getElementById('pg-detail').querySelector('.scr').scrollTop=0;
+}
+function setThumb(el,src){document.querySelectorAll('.gth').forEach(t=>t.classList.remove('on'));el.classList.add('on');document.getElementById('dImg').src=src;}
+function selVar(el,price,sz){
+  document.querySelectorAll('.vi').forEach(v=>v.classList.remove('on'));
+  el.classList.add('on');
+  curProd={...curProd,price,vol:sz};
+  document.getElementById('dPrice').textContent='₹'+price.toLocaleString('en-IN');
+  document.getElementById('dCpnTxt').textContent='Best price ₹'+Math.round(price*0.85).toLocaleString('en-IN')+' with coupon';
+}
+function chgQ(d){const el=document.getElementById('dQty');el.textContent=Math.max(1,Math.min(99,parseInt(el.textContent)+d));}
+
+function doAddCart(){
+  const qty=parseInt(document.getElementById('dQty').textContent);
+  const ex=cart.find(c=>c.id===curProd.id);
+  if(ex)ex.qty+=qty; else cart.push({...curProd,qty});
+  updBadges();renderProds(null);
+  showAtcPopup(curProd);
+}
+function doBuyNow(){doAddCart();setTimeout(()=>{closeAtc();nav('cart');setTimeout(()=>nav('payment'),150);},200);}
+
+// ══════════════════════
+//  ADD TO CART POPUP
+// ══════════════════════
+const atcMsgs=[
+  '🎉 Great choice! Your kitchen is going to smell amazing with this ghee!',
+  '🧈 Excellent! This bilona-churned ghee will transform every meal!',
+  '🌿 Pure gold in a jar! Your family deserves the best A2 Ghee!',
+  '🐄 Straight from Gir cows of Gujarat — you\'re eating like royalty!',
+  '✨ Smart pick! 50,000+ families swear by this ghee daily!',
+];
+const upNms=['Desi Cow Ghee 500ml — ₹1,050','Cold Press Coconut Oil — ₹699','A2 Gir Ghee 1L — ₹2,400'];
+let atcUpIdx=0;
+function showAtcPopup(p){
+  document.getElementById('atcImg').src=p.img;
+  document.getElementById('atcNm').textContent=p.name;
+  document.getElementById('atcVol').textContent=p.vol;
+  document.getElementById('atcPr').textContent='₹'+p.price.toLocaleString('en-IN');
+  document.getElementById('atcMsg').textContent=atcMsgs[Math.floor(Math.random()*atcMsgs.length)];
+  atcUpIdx=Math.floor(Math.random()*upNms.length);
+  document.getElementById('atcUpNm').textContent=upNms[atcUpIdx].split('—')[0].trim();
+  document.getElementById('atcUpPr').textContent=upNms[atcUpIdx].split('—')[1].trim();
+  document.getElementById('atcOv').classList.add('on');
+}
+function closeAtc(){document.getElementById('atcOv').classList.remove('on');}
+function upsellFromAtc(){
+  toast('🛒 Added to cart!');
+  closeAtc();
+}
+
+// ══════════════════════
+//  DIRECT ADD (grid)
+// ══════════════════════
+function doAdd(id){
+  const p=PRODS.find(x=>x.id===id);
+  if(!p)return;
+  const ex=cart.find(c=>c.id===id);
+  if(ex){ex.qty++;toast('✓ Qty updated to '+ex.qty+'!');}
+  else{cart.push({...p,qty:1});showAtcPopup(p);}
+  updBadges();renderProds(null);
+}
+
+// ══════════════════════
+//  WISHLIST
+// ══════════════════════
+function togWish(id){
+  const p=PRODS.find(x=>x.id===id);
+  const i=wish.findIndex(w=>w.id===id);
+  if(i>=0){wish.splice(i,1);toast('💔 Removed from wishlist');}
+  else{wish.push(p);toast('❤️ Saved to wishlist!');}
+  renderProds(null);updDetWish();
+}
+function toggleDetWish(){togWish(curProd.id);}
+function updDetWish(){
+  const isW=wish.some(w=>w.id===curProd.id);
+  const btn=document.getElementById('dwishBtn');
+  if(btn)btn.innerHTML=`<svg width="15" height="15" fill="${isW?'#E04040':'none'}" stroke="${isW?'#E04040':'#C8922A'}" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+}
+function renderWish(){
+  const wc=document.getElementById('wishContent');
+  if(!wish.length){wc.innerHTML=`<div class="empty-s"><div class="es-i">🤍</div><div class="es-t">Your Wishlist is Empty</div><p class="es-s">Tap the ❤️ heart on any ghee or oil to save it here for later!</p><button class="es-btn" onclick="nav('home')">Explore Products →</button></div>`;return;}
+  wc.innerHTML=`<div class="pgrid" style="padding:14px">${wish.map(p=>`
+    <div class="pc" onclick="openDet(${p.id})">
+      <div class="pimg">
+        <button class="pc-wish" style="background:#FFF0F0" onclick="event.stopPropagation();togWish(${p.id})"><svg width="13" height="13" fill="#E04040" stroke="#E04040" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        <img src="${p.img}" alt="${p.name}">
+      </div>
+      <div class="pinfo">
+        <div class="pname">${p.name}</div><div class="pvol">${p.vol}</div>
+        <div class="ppr"><span class="pnow">₹${p.price.toLocaleString('en-IN')}</span>${p.mrp?`<span class="pwas">₹${p.mrp.toLocaleString('en-IN')}</span>`:''}</div>
+        <button class="padd" onclick="event.stopPropagation();doAdd(${p.id})"><svg width="11" height="11" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>ADD TO CART</button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+// ══════════════════════
+//  CART
+// ══════════════════════
+function renderCart(){
+  const list=document.getElementById('clist');
+  const uw=document.getElementById('upsellWrap');
+  if(!cart.length){
+    list.innerHTML=`<div class="empty-s" style="padding:40px 24px"><div class="es-i">🛒</div><div class="es-t">Your Cart is Empty</div><p class="es-s">Add some pure Vivaan Farms A2 Ghee to get started. Your family deserves the best!</p><button class="es-btn" onclick="nav('home')">Shop Now →</button></div>`;
+    ['delbar','osum','sstrip'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+    document.querySelector('.ckbtn').style.display='none';
+    document.querySelector('.seclbl').style.display='none';
+    if(uw)uw.style.display='none';
+    return;
+  }
+  ['delbar','osum','sstrip'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='';});
+  document.querySelector('.ckbtn').style.display='';
+  document.querySelector('.seclbl').style.display='';
+  if(uw)uw.style.display='';
+  list.innerHTML=cart.map((it,i)=>`
+    <div class="ci" id="ci${i}">
+      <div class="ci-img"><img src="${it.img}" alt="${it.name}"></div>
+      <div class="cid">
+        <div class="cin">${it.name}</div>
+        <div class="civ">${it.vol}</div>
+        <div class="cib">
+          <div><span class="cip">₹${(it.price*it.qty).toLocaleString('en-IN')}</span>${it.mrp?`<span class="cimrp">₹${it.mrp.toLocaleString('en-IN')}</span>`:''}</div>
+          <div class="ciqb">
+            <button class="cq" onclick="cartQ(${i},-1)">−</button>
+            <span class="cqv">${it.qty}</span>
+            <button class="cq" onclick="cartQ(${i},1)">+</button>
+          </div>
+        </div>
+      </div>
+      <button class="cidel" onclick="delCI(${i})"><svg width="12" height="12" fill="none" stroke="#D63B3B" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+    </div>`).join('');
+  calcCart();
+}
+function cartQ(i,d){
+  cart[i].qty=Math.max(1,Math.min(99,cart[i].qty+d));
+  renderCart();
+}
+function delCI(i){
+  const el=document.getElementById('ci'+i);
+  if(el){el.classList.add('out');setTimeout(()=>{cart.splice(i,1);renderCart();updBadges();renderProds(null);},300);}
+}
+function clearAll(){
+  if(!cart.length)return;
+  cart=[];renderCart();updBadges();renderProds(null);
+  toast('🗑️ Cart cleared');
+}
+function upsellAdd(){toast('🛒 Desi Cow Ghee 500ml added!');}
+function calcCart(){
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const disc=cpnCode?Math.round(sub*cpnPct/100):0;
+  const coins=200;
+  const total=Math.max(0,sub-disc-coins);
+  document.getElementById('osub').textContent='₹'+sub.toLocaleString('en-IN');
+  document.getElementById('odislbl').textContent=`Discount${cpnCode?' ('+cpnCode+')':''}`;
+  document.getElementById('odis').textContent=disc?'−₹'+disc.toLocaleString('en-IN'):'₹0';
+  document.getElementById('ototal').textContent='₹'+total.toLocaleString('en-IN');
+  document.getElementById('savetxt').textContent='🎊 You\'re saving ₹'+(disc+coins).toLocaleString('en-IN')+' on pure ghee!';
+  document.getElementById('cntLbl').textContent=cart.length+' item'+(cart.length!==1?'s':'')+' · Vivaan Farms';
+  const need=Math.max(0,999-total);
+  document.getElementById('dltxt').textContent=need>0?'🚚 Add ₹'+need.toLocaleString('en-IN')+' more for FREE delivery':'🎉 You unlocked FREE delivery!';
+  document.getElementById('dlamt').textContent='₹'+total.toLocaleString('en-IN')+' / ₹999';
+  document.getElementById('dlfi').style.width=Math.min(100,(total/999)*100)+'%';
+  document.getElementById('pyamt').textContent='₹'+total.toLocaleString('en-IN');
+  document.getElementById('pyBtnAmt').textContent='₹'+total.toLocaleString('en-IN');
+  document.getElementById('pyinfo').textContent=cart.length+' items · Vivaan Farms'+(cpnCode?' · '+cpnCode+' ✓':'');
+}
+
+// ══════════════════════
+//  COUPON
+// ══════════════════════
+function applyCpn(){
+  const v=document.getElementById('cpni').value.toUpperCase().trim();
+  if(v==='PURE15'){cpnCode=v;cpnPct=15;showCpn('PURE15 — 15% OFF your entire ghee order!','₹1,318');}
+  else if(v==='STAY20'){cpnCode=v;cpnPct=20;showCpn('STAY20 — 20% OFF (exit offer applied!)','₹1,757');}
+  else if(!v){toast('✏️ Enter a coupon code first');}
+  else{toast('❌ Invalid code. Try PURE15 or STAY20');}
+}
+function showCpn(sub,save){
+  document.getElementById('cpnSubTxt').textContent=sub;
+  document.getElementById('cpnSavAmt').textContent=save;
+  document.getElementById('cpnOv').classList.add('on');
+  calcCart();
+}
+function closeCpnOv(){document.getElementById('cpnOv').classList.remove('on');}
+
+// ══════════════════════
+//  PAYMENT
+// ══════════════════════
+function selPM(el,type){
+  document.querySelectorAll('.pmopt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('upiw').style.display=type==='upi'?'':'none';
+}
+function doPay(){
+  const btn=document.getElementById('pybtn');
+  btn.classList.add('ld');
+  btn.innerHTML='⏳ Verifying payment...';
+  setTimeout(()=>{
+    btn.innerHTML='✅ Payment confirmed!';
+    setTimeout(()=>{btn.classList.remove('ld');btn.innerHTML='🔒 Pay <span id="pyBtnAmt">₹7,266</span> Securely';showSuccess();},600);
+  },2200);
+}
+
+// ══════════════════════
+//  SUCCESS
+// ══════════════════════
+function showSuccess(){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  document.getElementById('pg-success').classList.add('on');
+  makeConfetti();
+}
+function makeConfetti(){
+  const wrap=document.getElementById('confettiWrap');
+  wrap.innerHTML='';
+  const colors=['#E8B84B','#1B6B3A','#FFFFFF','#C8922A','#D4EEE0','#F5D88A'];
+  for(let i=0;i<28;i++){
+    const c=document.createElement('div');
+    c.className='cfe';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;animation-delay:${Math.random()*2}s;animation-duration:${2.5+Math.random()*2}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    wrap.appendChild(c);
+  }
+}
+function resetCart(){
+  cart=[];cpnCode='';cpnPct=0;
+  document.getElementById('cpni').value='';
+  updBadges();renderProds(null);exitShown=false;
+}
+
+// ══════════════════════
+//  EXIT POPUP
+// ══════════════════════
+function showExit(){
+  document.getElementById('exBtns').style.display='flex';
+  document.getElementById('exReasonSec').style.display='none';
+  document.getElementById('exTitle').textContent='Wait — Your Ghee\nAwaits You!';
+  document.getElementById('exSub').textContent="Don't leave without the purest A2 Ghee your family deserves.";
+  document.getElementById('exitOv').classList.add('on');
+  startExTmr();
+}
+function closeExit(){document.getElementById('exitOv').classList.remove('on');clearInterval(exitTmr);}
+function grabExit(){
+  closeExit();
+  document.getElementById('cpni').value='STAY20';
+  nav('cart');
+  setTimeout(()=>applyCpn(),400);
+}
+function showExitReason(){
+  document.getElementById('exBtns').style.display='none';
+  document.getElementById('exReasonSec').style.display='block';
+}
+function exReason(r){
+  const msgs={
+    price:'💰 Price too high? Use STAY20 for 20% OFF — that\'s ₹1,500+ savings on pure A2 Ghee! Cheaper brands use commercial dairy — not worth the compromise.',
+    think:'🤔 Still thinking? Your cart has items and the STAY20 offer expires in minutes! Pure A2 Ghee sells out fast — 127 people bought today!',
+    compare:'🔍 Comparing? No other brand does true Bilona-churned A2 Gir Cow Ghee at this price. We challenge you to find purer ghee!',
+    other:'👋 We understand! But just so you know — your STAY20 discount expires soon. Your family deserves pure ghee. Come back anytime! 🌿',
+  };
+  document.getElementById('exReasonSec').style.display='none';
+  document.getElementById('exBtns').style.display='flex';
+  document.getElementById('exTitle').textContent='We Hear You! 💚';
+  document.getElementById('exSub').textContent=msgs[r]||msgs.other;
+}
+function startExTmr(){
+  let s=599;clearInterval(exitTmr);
+  exitTmr=setInterval(()=>{
+    s--;if(s<=0){clearInterval(exitTmr);closeExit();return;}
+    const el=document.getElementById('exTimer');
+    if(el){const m=String(Math.floor(s/60)).padStart(2,'0');const sc=String(s%60).padStart(2,'0');el.textContent=m+':'+sc;}
+  },1000);
+}
+
+// ══════════════════════
+//  UTILS
+// ══════════════════════
+function updBadges(){
+  const n=cart.reduce((s,i)=>s+i.qty,0);
+  ['navBadge','topBadge'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.textContent=n;el.style.display=n>0?'':'none';}
+  });
+}
+let toastTmr;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(toastTmr);
+  toastTmr=setTimeout(()=>el.classList.remove('on'),2400);
+}
+function shareP(){toast('🔗 Product link copied! Share with family 🌿');}
+function updateClock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});}
+updateClock();setInterval(updateClock,15000);
+
+// INIT
+renderProds(null);updBadges();
+
+// Auto exit popup demo (8s)
+setTimeout(()=>{if(document.getElementById('pg-home').classList.contains('on')&&cart.length>0){exitShown=true;showExit();}},8000);
+</script>
+</div>
+</body>
+</html>
